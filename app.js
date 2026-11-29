@@ -67,7 +67,7 @@ const Sync = {
   t: 0, busy: false,
   url: () => `https://getpantry.cloud/apiv1/pantry/${encodeURIComponent(state.settings.syncId)}/basket/onda`,
   soon() { if (!state.settings.syncId) return; clearTimeout(Sync.t); Sync.t = setTimeout(() => Sync.run(), 2500); },
-  pack() { return { v: 2, at: now(), ytKey: state.settings.ytKey || '', favs: state.favs, playlists: state.playlists, albums: state.albums, pods: state.pods, epPos: state.epPos, yt: state.yt, del: state.del }; },
+  pack() { return { v: 2, at: now(), favs: state.favs, playlists: state.playlists, albums: state.albums, pods: state.pods, epPos: state.epPos, yt: state.yt, del: state.del }; },
   mergeList(a = [], b = [], kind) {
     const m = new Map();
     for (const x of [...a, ...b]) {
@@ -89,7 +89,6 @@ const Sync = {
     for (const [k, v] of Object.entries(remote.del || {})) if ((state.del[k] || 0) < v) state.del[k] = v;
     const cut = now() - 90 * 864e5;
     for (const k of Object.keys(state.del)) if (state.del[k] < cut) delete state.del[k];
-    if (!state.settings.ytKey && remote.ytKey) { state.settings.ytKey = remote.ytKey; store.set('settings', state.settings); }
     state.favs = Sync.mergeList(state.favs, remote.favs, 'fav');
     state.playlists = Sync.mergeList(state.playlists, remote.playlists, 'pl');
     state.albums = Sync.mergeList(state.albums, remote.albums, 'al');
