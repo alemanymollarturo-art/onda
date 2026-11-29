@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -73,7 +73,7 @@
   <button class="icon-btn" id="mini-fav" data-action="fav-current" aria-label="Me gusta"><svg><use href="#i-heart"/></svg></button>
   <button class="icon-btn mini-desk" data-action="prev" aria-label="Anterior"><svg><use href="#i-prev"/></svg></button>
   <button class="icon-btn mini-play" id="mini-play" data-action="toggle-play" aria-label="Reproducir"><svg><use href="#i-play"/></svg></button>
-  <button class="icon-btn mini-desk" data-action="next" aria-label="Siguiente"><svg><use href="#i-next"/></svg></button>
+  <button class="icon-btn" data-action="next" aria-label="Siguiente"><svg><use href="#i-next"/></svg></button>
   <button class="icon-btn mini-desk" data-action="queue" aria-label="Cola"><svg><use href="#i-queue"/></svg></button>
   <div class="mini-progress"><i id="mini-bar"></i></div>
 </div>
@@ -127,6 +127,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file-input" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
