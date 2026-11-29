@@ -1,5 +1,5 @@
 /* Onda service worker: app disponible sin conexión */
-const V = 'onda-v2';
+const V = 'onda-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -39,6 +39,8 @@ self.addEventListener('fetch', e => {
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(swr(req, 'onda-font', 30)); return; }
   if (u.hostname === 'archive.org' && u.pathname.startsWith('/services/img/')) { e.respondWith(swr(req, 'onda-img', 400)); return; }
+  if (u.hostname.endsWith('.mzstatic.com')) { e.respondWith(swr(req, 'onda-img', 400)); return; }
+  if (u.hostname === 'itunes.apple.com') { e.respondWith(netFirst(req, 'onda-api', 150)); return; }
   if (u.hostname === 'archive.org' && (u.pathname.startsWith('/metadata/') || u.pathname.startsWith('/advancedsearch'))) { e.respondWith(netFirst(req, 'onda-api', 150)); return; }
   // el audio y las radios van directos a la red
 });

@@ -1,14 +1,14 @@
 {
-  "name": "Onda — música y radio libres",
+  "name": "Onda — música y podcasts",
   "short_name": "Onda",
-  "description": "Música libre y radio de todo el mundo, gratis. Listas, favoritos y reproducción en segundo plano.",
+  "description": "Busca cualquier canción, artista, álbum o podcast. Listas, Me gusta y sincronización entre dispositivos.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0E0D14",
-  "theme_color": "#0E0D14",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": ["music", "entertainment"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
