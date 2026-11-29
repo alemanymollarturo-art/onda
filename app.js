@@ -145,7 +145,14 @@ const IA = {
     const r = await fetchJSON(`https://archive.org/metadata/${encodeURIComponent(id)}`);
     if (!r || !r.files) throw new Error('No encontrado');
     const md = r.metadata || {};
-    const rank = f => ({ '320Kbps MP3': 6, 'VBR MP3': 5, '256Kbps MP3': 5, 'MP3': 4, '128Kbps MP3': 3, '64Kbps MP3': 1 })[f.format] ?? (/\.mp3$/i.test(f.name) ? 2 : 0);
+    const rank = f => {
+      const fm = f.format || '';
+      if (fm === 'VBR MP3') return 250;
+      const k = fm.match(/^(\d+)Kbps MP3$/i);
+      if (k) return Math.min(+k[1], 320);
+      if (/MP3/i.test(fm) || /\.mp3$/i.test(f.name)) return 200;
+      return 0;
+    };
     const byName = new Map(r.files.map(f => [f.name, f]));
     const groups = new Map();
     for (const f of r.files) {
