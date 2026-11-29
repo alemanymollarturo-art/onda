@@ -1,5 +1,5 @@
 /* Onda service worker: app disponible sin conexión */
-const V = 'onda-v3';
+const V = 'onda-v4';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -35,7 +35,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.origin === location.origin) {
     if (req.mode === 'navigate') { e.respondWith(netFirst(req, V, 50).catch(() => caches.match('index.html'))); return; }
-    e.respondWith(swr(req, V, 50)); return;
+    e.respondWith(netFirst(req, V, 50)); return;
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(swr(req, 'onda-font', 30)); return; }
   if (u.hostname === 'archive.org' && u.pathname.startsWith('/services/img/')) { e.respondWith(swr(req, 'onda-img', 400)); return; }
