@@ -843,8 +843,10 @@ function followYT(ms = 600) {
   const end = performance.now() + ms;
   const step = () => { placeYT(); if (performance.now() < end) requestAnimationFrame(step); };
   requestAnimationFrame(step);
+  [100, 300, 550, 800].forEach(d => setTimeout(placeYT, d));
 }
 window.addEventListener('resize', () => placeYT());
+$('#player').addEventListener('transitionend', e => { if (e.target.id === 'player') placeYT(); });
 window.addEventListener('scroll', () => { if (player.classList.contains('open')) placeYT(); }, { passive: true });
 
 // ---------- cola y reproducción ----------
@@ -1036,6 +1038,7 @@ function updatePlayUI() {
   $('#pl-play').setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
   $$('.big-play[data-ref]').forEach(b => b.querySelector('use').setAttribute('href', playing && b.dataset.ref === P.ref ? '#i-pause' : '#i-play'));
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  if (M.mode === 'yt') placeYT();
 }
 function updateFavUI() {
   const on = P.current && isFav(P.current.id);
