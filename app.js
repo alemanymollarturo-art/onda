@@ -810,7 +810,7 @@ const YTP = {
       if (M.mode === 'yt' && !YTP.started && P.current) {
         setLoading(false);
         if (!player.classList.contains('open')) openPlayer();
-        toast('Toca el vídeo para empezar', 4000);
+        toast('Si no empieza, toca el vídeo. Puede salir antes un anuncio de YouTube.', 5000);
       }
     }, 3000);
   },
